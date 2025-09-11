@@ -1,13 +1,21 @@
-In the Employee Validation process, I created a robust system to ensure data integrity before inserting records into the backup table. Each attribute like first name, last name, phone number, email, salary, gender, etc. is validated using specific validation functions to ensure that the data conforms to the required standards and formats.
+In the Employee Validation process, I implemented a structured approach to ensure that all data is validated before being inserted into the backup table. Attributes such as first name, last name, phone number, email, salary, gender, and voucher details are checked using specific validation functions to confirm data accuracy, format compliance, and business rules.
 
-After validation, I implemented a stored procedure to handle the insertion of the validated records into the backup table. To improve performance and handle large datasets efficiently, I used a cursor to fetch the validated records, and BULK COLLECT to gather multiple rows at once. Finally, FORALL is used to perform a bulk insert operation, minimizing context switches between SQL and PL/SQL engines and enhancing the processing speed.
+For voucher validation, I handled multiple conditions to ensure proper usage of the voucher. The system checks whether:
 
-This approach ensures:
+1.The user’s amount is greater than the available balance.
 
-1.Data correctness before insertion.
+2.The balance is zero, preventing further usage.
 
-2.Efficient handling of large volumes of data.
+3.The user’s amount is less than or equal to the available balance, in which case the balance is updated by deducting the user’s amount, and fields like used amount and user’s pay amount are updated accordingly.
 
-3.Better performance using bulk operations.
+After all validations are successfully performed, I used a stored procedure to insert the validated records into the backup table. To efficiently process large volumes of data, I utilized a cursor to fetch the records, BULK COLLECT to collect multiple rows at once, and FORALL to perform bulk insertions. This approach minimizes context switching between SQL and PL/SQL, ensuring optimal performance and scalability.
 
-4.Cleaner, modular, and maintainable code through the separation of validation and insertion logic.
+This solution provides:
+
+1.Strong data integrity through thorough validation checks.
+
+2.Controlled and secure handling of voucher transactions.
+
+3.Improved performance by leveraging bulk operations.
+
+4.Clean and maintainable code through modular validation and insertion processes.
